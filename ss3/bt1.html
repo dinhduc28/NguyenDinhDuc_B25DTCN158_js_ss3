@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý mượn sách</title>
+</head>
+<body>
+<script>
+let quantity;
+
+
+do {
+    quantity = parseInt(prompt("Nhập số lượt mượn sách trong ngày (số nguyên dương):"));
+    if (isNaN(quantity) || quantity <= 0) {
+        alert("Nhập sai! Vui lòng nhập số nguyên dương.");
+    }
+} while (isNaN(quantity) || quantity <= 0);
+
+let count = 0;
+
+for (let i = 1; i <= quantity; i++) {
+    alert("Lượt mượn thứ " + i);
+
+    let name = prompt("Nhập tên người mượn:");
+    let bookName = prompt("Nhập tên sách:");
+    let day = parseInt(prompt("Nhập số ngày mượn (1 - 30):"));
+
+    if (day > 14) {
+        alert("Cảnh báo: Thời gian mượn vượt quy định (tối đa 14 ngày)");
+    } else if (day >= 1 && day <= 14) {
+        alert("Mượn thành công");
+    } else {
+        alert("Số ngày mượn không hợp lệ");
+    }
+
+    count++;
+}
+
+
+alert(
+    "===== THỐNG KÊ CUỐI NGÀY =====\n" +
+    "Tổng số lượt mượn: " + count
+);
+</script>
+</body>
+</html>

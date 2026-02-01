@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Chức năng Đăng nhập (Sử dụng While hoặc Do-While)
+      // - Khi chương trình bắt đầu, yêu cầu người dùng nhập mật khẩu.
+
+      // - Mật khẩu đúng là: "admin123".
+
+      // - Người dùng có tối đa 3 lần nhập.
+
+      // - Nếu nhập sai quá 3 lần: In thông báo "Hệ thống bị khóa" và dừng chương trình (dùng break để thoát hoặc return).
+
+      // - Nếu nhập đúng: In "Đăng nhập thành công" và chuyển sang phần tiếp theo.
+
+      let password = "";
+      let count = 0;
+      do {
+        password = prompt("nhập mật khẩu");
+
+        if (password !== "admin123") {
+          count++;
+          if (count === 3) {
+            alert("tài khoản đã bị khóa");
+          }
+        } else {
+          alert("Đăng nhập thành công");
+          isloginsuccessfull = true;
+        }
+      } while (count < 3 && password !== "admin123");
+      if (isloginsuccessfull) {
+        let choice;
+        let totaBook;
+        let totaPrice;
+        //nhập sách vào kho
+        do {
+          choice = +prompt("Vui lòng nhập lựa chon:");
+          switch (choice) {
+            case 1:
+              totaBook = alert("Nhập số lượng sách");
+              // nhập giá cho từng cuốn sách
+              for (let i = 0; i < totaBook; i++) {
+                let price = +prompt(`Nhập giá tiền của cuốn sách ${i + 1}`);
+                if (price <= 0 || isNaN(price)) {
+                  alert(`Giá tiền của sách thứ ${i + 1}không hợp lệ`);
+                }
+
+                // tính tổng số tiền của sách
+                totaPrice += price;
+              }
+              alert(`tổng số tiền của sách là: ${totaPrice} `);
+              break;
+            case 2:
+              for (let i = 1; i < 3; i++) {
+                for (let j = 1; i <= 5; i++) {
+                  if (i == 2 && j == 3) {
+                    console.log("Đang sửa chưa");
+                    continue;// loại bỏ thông báo này khỏi log bên dưới
+                  }
+                  console.log(`khu vực ${i}- kệ ${j}`);
+                }
+              }
+
+              break;
+            case 3:
+              alert("kết thức chương trình.")
+
+              break;
+           
+
+            default:
+              alert("nhập sai lựa chọn");
+              break;
+          }
+        } while (choice !== 3);
+      }
+    </script>
+  </body>
+</html>

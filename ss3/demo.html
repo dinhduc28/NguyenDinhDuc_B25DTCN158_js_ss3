@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Loại vòng lặp mà biết trước được số lần lặp (FOR)
+      // for (Khởi tạo ; điều kiện dừng;bước nhảy) {
+      //    //block code để viết logic nghiệp vụ
+      //     }
+
+      // ví dụ :in ra các số từ 1 đến 10
+      for (let index = 1; index <= 10; index++) {
+        console.log("số thứ tự là", index);
+      }
+
+      // B1: index=1
+      //B2: Kiểm tra điều kiện
+      //B2.1: Nếu điều koeenj đúng=> code sẽ chạy vào block và in ra index=1
+      //b2.1.1 Sau khi thực hiện xong logic trong bolock code-> tăng lên 1 (vào bược nhảy)
+      //b2.1.2 Đi kiển tra điều kiện ->Quay về b2
+      //b2.2 điều kiện sai => kết thúc vòng lặp
+
+      // Tính tổng các số từ 1 đến 20
+      let sum = 0;
+
+      for (let i = 1; i <= 20; i++) {
+        sum = sum + i;
+      }
+      console.log("tổng của các số từ 1 đến 20 là: ", sum);
+
+      // In ra bảng cửu chương
+
+      for (let i = 1; i <= 10; i++) {
+        console.log("bảng cửu chương số", i);
+
+        for (let j = 1; j <= 10; j++) {
+          console.log(`${i} x ${j} = ${i * j}`);
+        }
+      }
+
+      // vòng lặp không biết trước được số lần lặp (while,do-while)
+      //in ra các số từ 1 đến 10
+      let i = 1;
+
+      while (i <= 10) {
+        console.log("i= ", i);
+        i++;
+      }
+
+      // // Xây dựng ứng dụng đoán số
+      // let number = ""
+      // while(number!=="123"){
+      //     number=prompt("vui lòng nhập số")
+      // }
+      // console.log("số bạn đoán đúng là : ",number);
+
+      // Xây dựng ứng dụng kiểm tra số nguyên dương
+      // let number=""
+
+      // while(number <=0){
+      //     number=+prompt("nhập số nguyên bất kì: ");
+
+      // }
+      // console.log("số vưa nhập là: ",number);
+
+      // Vòng lặp do-while
+      // in ra các số từ 1 đến 10
+      let number = 0;
+      do {
+        console.log("number= ", number);
+        number++;
+      } while (number < 10);
+
+      // Giới hạn nhập mật khẩu đăng nhập vào app ngân hàng
+      let count = 0;
+      let password = "";
+      const correctPassword = "123";
+
+      do {
+        password = prompt("Vui lòng nhập mật khẩu");
+
+        if (password !== correctPassword) {
+          count++;
+          alert(`Sai mật khẩu! Bạn còn ${5 - count} lần thử`);
+        }
+      } while (count < 5 && password !== correctPassword);
+
+      if (count === 5) {
+        alert("Tài khoản đã bị khóa");
+      } else {
+        alert("Đăng nhập thành công");
+      }
+    </script>
+  </body>
+</html>
